@@ -68,7 +68,7 @@ int main() {
         // Основное меню
         int choice;
         do {
-            displayMenu();
+            displayMenu(); 
             
             while (!(std::cin >> choice)) {
                 std::cout << "Ошибка ввода! Введите число от 1 до 5: ";

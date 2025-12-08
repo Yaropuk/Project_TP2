@@ -1,49 +1,53 @@
-#ifndef ROUTE_H
-#define ROUTE_H
+#ifndef ROUTE_H          // Защита от повторного включения заголовочного файла
+#define ROUTE_H          // Определяем макрос ROUTE_H
 
-#include <iostream>
-#include <cstring>
-#include <stdexcept>
+#include <iostream>      // Для ввода/вывода
+#include <cstring>       // Для работы со строками C-style (strcpy, strlen)
+#include <stdexcept>     // Для стандартных исключений
 
 class Route {
 private:
-    char* startPoint;
-    char* endPoint;
-    int routeNumber;
+    // Приватные поля класса
+    char* startPoint;    // Динамически выделенная строка для начального пункта
+    char* endPoint;      // Динамически выделенная строка для конечного пункта
+    int routeNumber;     // Номер маршрута (простое целое число)
 
 public:
-    // Конструкторы
-    Route(); // без параметров
-    Route(const char* start, const char* end, int number); // с параметрами
-    Route(const Route& other); // копирования
-    ~Route(); // деструктор
+    // === КОНСТРУКТОРЫ И ДЕСТРУКТОР ===
+    Route();                              // Конструктор без параметров
+    Route(const char* start,              // Конструктор с параметрами
+          const char* end, 
+          int number);
+    Route(const Route& other);            // Конструктор копирования
+    ~Route();                             // Деструктор (очищает память)
 
-    // Get методы
-    const char* getStartPoint() const;
-    const char* getEndPoint() const;
-    int getRouteNumber() const;
+    // === GET-МЕТОДЫ (доступ к полям только для чтения) ===
+    const char* getStartPoint() const;    // Получить начальный пункт
+    const char* getEndPoint() const;      // Получить конечный пункт
+    int getRouteNumber() const;           // Получить номер маршрута
 
-    // Set методы
-    void setStartPoint(const char* start);
-    void setEndPoint(const char* end);
-    void setRouteNumber(int number);
+    // === SET-МЕТОДЫ (установка значений с проверками) ===
+    void setStartPoint(const char* start); // Установить начальный пункт
+    void setEndPoint(const char* end);     // Установить конечный пункт
+    void setRouteNumber(int number);       // Установить номер маршрута
 
-    // Перегрузка операторов
-    Route& operator=(const Route& other);
-    bool operator<(const Route& other) const;
-    bool operator==(const Route& other) const;
+    // === ПЕРЕГРУЗКА ОПЕРАТОРОВ ===
+    Route& operator=(const Route& other);  // Оператор присваивания
+    bool operator<(const Route& other) const;  // Для сортировки по номеру
+    bool operator==(const Route& other) const; // Для сравнения маршрутов
 
-    // Дружественные функции для ввода/вывода
-    friend std::ostream& operator<<(std::ostream& os, const Route& route);
-    friend std::istream& operator>>(std::istream& is, Route& route);
+    // === ДРУЖЕСТВЕННЫЕ ФУНКЦИИ (могут обращаться к приватным полям) ===
+    friend std::ostream& operator<<(std::ostream& os, const Route& route); // Вывод
+    friend std::istream& operator>>(std::istream& is, Route& route);       // Ввод
 
-    // Методы для работы со строками
-    void display() const;
-    bool containsPoint(const char* point) const;
+    // === ПУБЛИЧНЫЕ МЕТОДЫ ДЛЯ РАБОТЫ С КЛАССОМ ===
+    void display() const;                  // Отобразить информацию о маршруте
+    bool containsPoint(const char* point) const; // Проверить наличие пункта
 
 private:
-    void clearMemory();
-    void allocateAndCopy(char*& dest, const char* src);
+    // === ПРИВАТНЫЕ ВСПОМОГАТЕЛЬНЫЕ МЕТОДЫ ===
+    void clearMemory();                    // Очистка динамически выделенной памяти
+    void allocateAndCopy(char*& dest, const char* src); // Выделение и копирование строки
 };
 
-#endif // ROUTE_H
+#endif // ROUTE_H         // Конец защиты заголовочного файла
